@@ -23,4 +23,4 @@ pip install canonada
 ```
 
 ## Ready to start?
-Visit the [Getting started](GettingStarted.md) section to learn how to start a new project with Canonada.
+Visit the [Getting started](GettingStarted) section to learn how to start a new project with Canonada.
