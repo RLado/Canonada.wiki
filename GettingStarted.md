@@ -1,5 +1,3 @@
-# Getting started
-
 To start a new project use the `canonada new` command to create the project's directory structure.
 
 ```bash
