@@ -84,6 +84,3 @@ Despite that the most common way to interact with a pipeline is by running it fr
 - `run_once`: Given a dictionary of `known_inputs`, runs the pipeline once with those inputs and returns all the outputs in a dictionary.
 
 Additionally, it is worth mentioning that you may set the maximum number of workers running concurrently by setting the `max_workers` attribute of the pipeline object. By default, Canonada uses as many workers as cores in the machine, but sometimes it is useful to limit the number of workers to avoid memory issues, or to increase the number of workers when the pipeline is not CPU-bound.
-
-## Explaining the design choices made
-Under construction...
