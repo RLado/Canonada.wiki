@@ -1,5 +1,3 @@
-> ⚠️ This Wiki is under development. Some sections may be incomplete or missing.
-
 Canonada is a data science framework that helps you build production-ready streaming pipelines for data processing in Python.
 
 ## Why Canonada?
