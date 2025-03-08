@@ -8,6 +8,7 @@ canonada new my_project # Replace 'my_project' with a name of your choosing
 
 Before we start it is important to understand the project's directory structure. This is an example of how a Canonada project should be structured:
 
+---
 - **canonada.toml** : The project's configuration file; contains basic information about the project and determines the logging level.
 - **config/** : Contains key configuration files for the project. The names of these files are standardized and **must not be changed**.
     - **catalog.toml** : Describes the catalog of data sources and data sinks that can be used in the pipelines.
@@ -46,6 +47,7 @@ Before we start it is important to understand the project's directory structure.
     - test_node_group_1.py
     - test_node_group_2.py
     - ...
+---
 
 ## Let's make an example
 > You can get the full code for this example [here](https://github.com/RLado/canonada-simple-example).
