@@ -60,7 +60,7 @@ A datahandler must implement at least the following methods:
 
 Optionally, a datahandler can implement other methods to better suit the needs of the project. Refer to the datahandler implementations in the Canonada [source code](https://github.com/RLado/Canonada/blob/master/src/canonada/catalog/_datahandlers.py) for examples.
 
-**Additionally**, the custom datahandler **must** be registered in the `\_\_init__.py` file of the `datahandlers` directory, adding to the `available_datahandlers` dictionary already defined. 
+**Additionally**, the custom datahandler **must** be registered in the `__init__.py` file of the `datahandlers` directory, adding to the `available_datahandlers` dictionary already defined. 
 
 Example:
 ```python
