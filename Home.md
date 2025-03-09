@@ -11,8 +11,8 @@ Canonada is built around some basic concepts that are important to understand:
 - **Pipeline**: A pipeline is a group of functions related by their inputs and outputs designed to transform data. In Canonada pipelines are defined as Python objects that contain functions known as Nodes.
 - **Node**: A node is a function that performs a specific task in a pipeline.
 - **System**: A system or pipeline system is a Canonada object that manages the sequential execution of pipelines.
-- **Catalog**: The catalog is an abstraction that contains all the data sources and data sinks that can be used to build pipelines. It is defined in the `catalog.toml` file in the `config/` directory, centralizing the control of data sources and sinks. To learn more about the catalog check out the [Catalog](Catalog.md) section.
-- **Datahandler**: Datahandlers are objects dispatched by the catalog to provide data streaming functionality of the data sources and sinks. Canonada provides several [built-in datahandlers](Datahandlers.md) but you can also [define your own](Datahandlers.md).
+- **Catalog**: The catalog is an abstraction that contains all the data sources and data sinks that can be used to build pipelines. It is defined in the `catalog.toml` file in the `config/` directory, centralizing the control of data sources and sinks. To learn more about the catalog check out the [Catalog](Catalog) section.
+- **Datahandler**: Datahandlers are objects dispatched by the catalog to provide data streaming functionality of the data sources and sinks. Canonada provides several [built-in datahandlers](Datahandlers) but you can also [define your own](Datahandlers).
 
 ## Installation
 Canonada is available on [PyPI](https://pypi.org/project/canonada/) and can be installed using pip:

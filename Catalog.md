@@ -1,7 +1,7 @@
 The **catalog** is an abstraction that contains all the data **sources** and data **sinks** that can be used to build pipelines. It is defined in the `catalog.toml` file in the `config/` directory, centralizing the control of data sources and sinks. Moreover, the catalog module also is responsible for keeping and centralizing both parameters and credentials in their own files also located in the `config/` directory.
 
 ## Defining a catalog entry
-The catalog file found at `config/catalog.toml` contains one section per data source or sink. Entries can have different fields depending on the type of [datahandler](Datahandlers.md) they use but they follow these general form:
+The catalog file found at `config/catalog.toml` contains one section per data source or sink. Entries can have different fields depending on the type of [datahandler](Datahandlers) they use but they follow these general form:
 ```toml
 [catalog_entry_name] # Used as a reference when declaring a pipeline
 type = "data_handler_type" # The type of data handler
@@ -9,7 +9,7 @@ keys = ["key1", "key2"] # The keys used to join multiple sources in the same pip
 other_datahandler_specific_fields = ...
 ```
 
-Datahandlers are the underlaying code responsible for loading data into memory and Canonada offers multiple types of handlers for different data formats.  The list of available datahandlers can be found in the [Datahandlers](Datahandlers.md) section, along with their specific configuration fields.
+Datahandlers are the underlaying code responsible for loading data into memory and Canonada offers multiple types of handlers for different data formats.  The list of available datahandlers can be found in the [Datahandlers](Datahandlers) section, along with their specific configuration fields.
 
 ## Example definition of a catalog file
 The following example is taken from [a simple example project](https://github.com/RLado/canonada-simple-example) and defines both data sources and sinks for the project, enabling loading and saving form **csv** and **json** files.

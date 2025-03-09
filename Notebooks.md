@@ -1,7 +1,7 @@
 Using notebooks with Canonada is a great way to explore and test your data pipelines. You can create a new notebook in the `notebooks/` directory of your project and import your catalog, pipelines, and systems to start working interactively with your data.
 
 To import any catalog feature you can use the `catalog` module from Canonada. 
-> Check [catalog documentation](Catalog.md) for more information.
+> Check [catalog documentation](Catalog) for more information.
 
 Example:
 ```python

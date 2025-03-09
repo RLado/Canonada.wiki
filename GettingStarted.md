@@ -16,12 +16,12 @@ Before we start it is important to understand the project's directory structure.
     - **credentials.toml** : Contains the credentials for the project and is excluded from version control by default.
 - **data/** : Optionally used to store the project's data files in one place.
     - ...
-- **datahandlers/** : Datahandlers are classes that function as streaming data sources and sinks. Canonada provides several [built-in datahandlers](Datahandlers.md) but this directory can optionally be used to [define your own](Datahandlers.md).
+- **datahandlers/** : Datahandlers are classes that function as streaming data sources and sinks. Canonada provides several [built-in datahandlers](Datahandlers) but this directory can optionally be used to [define your own](Datahandlers).
     - \_\_init__.py
     - custom_datahandler_1.py
     - custom_datahandler_2.py
     - ...
-- **notebooks/** : Optionally used to store project related notebooks. Check out the [notebook usage](Notebooks.md) section for more information.
+- **notebooks/** : Optionally used to store project related notebooks. Check out the [notebook usage](Notebooks) section for more information.
     - ...
 - **pipelines/** : One of the most important directories in the project. Contains the project's pipelines and nodes.
     - \_\_init__.py
