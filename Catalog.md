@@ -42,6 +42,8 @@ path = "data/better_stats.csv"
 ## Defining parameters and credentials
 Similarly, parameters and credentials are defined in their own files in the `config/` directory. The parameters file is a TOML file that contains the parameters used in the pipelines, while the credentials file is a TOML file that contains the credentials used to access external services.
 
+If you want to avoid commiting secrets to your repositories, you may want to use environment variables. Simply declare an environment variable with the same name as the flattened dummy entry in your `credentials.toml` and Canonada will override its value, changing `.` for `_`.
+
 ### Example definition of a parameters file
 ```toml
 top_level_parameter = "value"
@@ -56,10 +58,11 @@ gain = 2.0
 
 ### Example definition of a credentials file
 ```toml
-[aws]
-access_key = "your_access_key"
-secret_key = "your_secret_key"
+[AWS]
+ACCESS_KEY = "your_access_key"
+SECRET_KEY = "your_secret_key"
 ```
+> If you have a `credentials.toml` file exactly as above and an environment variable called `AWS_SECRET_KEY = "foo"` then when you invoke `catralog.credentials()["AWS.SECRET_KEY"]` you would get `"foo"` not `"your_secret_key"`. `catralog.credentials()["AWS.ACCESS_KEY"]`, on the other hand, would still return `"your_access_key"` as long as no environment variable called `AWS_ACCESS_KEY` is defined.
 
 ## Accessing the catalog
 There are two ways to access the catalog in Canonada:
