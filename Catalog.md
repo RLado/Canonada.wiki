@@ -62,7 +62,9 @@ gain = 2.0
 ACCESS_KEY = "your_access_key"
 SECRET_KEY = "your_secret_key"
 ```
-> If you have a `credentials.toml` file exactly as above and an environment variable called `AWS_SECRET_KEY = "foo"` then when you invoke `catralog.credentials()["AWS.SECRET_KEY"]` you would get `"foo"` not `"your_secret_key"`. `catralog.credentials()["AWS.ACCESS_KEY"]`, on the other hand, would still return `"your_access_key"` as long as no environment variable called `AWS_ACCESS_KEY` is defined.
+If you have a `credentials.toml` file exactly as above and an environment variable called `AWS_SECRET_KEY = "foo"` then when you invoke `catralog.credentials()["AWS.SECRET_KEY"]` you would get `"foo"` not `"your_secret_key"`. `catralog.credentials()["AWS.ACCESS_KEY"]`, on the other hand, would still return `"your_access_key"` as long as no environment variable called `AWS_ACCESS_KEY` is defined.
+
+Be aware that if you define any entry with a "." (as in `SECRET.KEY = foo`), the corresponding environment variable should have "_" in place of any "." (for the provided example, it would be `SECRET_KEY` still). That means that if two entries are defined with the same name except one has "." and the other has "\_" (`SECRET_KEY = foo` and `SECRET.KEY = bar` for example), then both will be overriden by exactly the same environment variable (`SECRET_KEY=foobar` would set both variables to `foobar`).
 
 ## Accessing the catalog
 There are two ways to access the catalog in Canonada:
