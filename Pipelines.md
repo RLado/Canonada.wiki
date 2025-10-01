@@ -4,6 +4,9 @@ Pipelines must be defined in any script placed inside the `pipelines` directory 
 - **name** (str) : The name of the pipeline that will be used to call the pipeline from the command line interface. (This name must be unique)
 - **node** (list[Node]): The list of nodes that compose the pipeline, which can be listed in any order; Canonada will evaluate the execution flow based on the inputs and outputs of the nodes.
 - **description** (str, optional): An optional description of the pipeline.
+- **max_workers** (int, optional): The maximum number of workers to use. Defaults to None (uses all available cores).
+- **multiprocessing** (bool, optional): Whether to use multiprocessing. Defaults to True.
+- **error_tolerant** (bool, optional): If an error occurs inside the pipeline does not stop its execution. Defaults to True.
 
 On the other hand, Nodes can be defined anywhere and be imported into the pipeline script. Nevertheless, it is recommended to define them inside the `Pipeline` instantiation to keep the code organized and easy to read.
 
@@ -84,3 +87,12 @@ Despite that the most common way to interact with a pipeline is by running it fr
 - `run_once`: Given a dictionary of `known_inputs`, runs the pipeline once with those inputs and returns all the outputs in a dictionary.
 
 Additionally, it is worth mentioning that you may set the maximum number of workers running concurrently by setting the `max_workers` attribute of the pipeline object. By default, Canonada uses as many workers as cores in the machine, but sometimes it is useful to limit the number of workers to avoid memory issues, or to increase the number of workers when the pipeline is not CPU-bound.
+
+## Pipeline exceptions
+At times, when executing a `Pipeline` you might have the need to stop the execution of a particular item, understood as the unit of data given by your pipeline's sources (datahandlers). To that end, Canonada provides two options:
+
+> Remember to import `canonada.exceptions`
+
+- **SkipItem** (Exception): Stops execution of the current item in a Pipeline without logging any errors.
+
+- **StopPipeline** (Exception): Stops pipeline or system execution when raised.
